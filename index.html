@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RouteIQ – Distance Checker for Smart Travelers</title>
+<meta content="Calculate walking, driving, and flight distances instantly. Find out if your hotel is truly 'walkable' and get the best travel rates for your specific route." name="description"/>
+<meta content="distance checker, walkable hotel, road trip planner, flight miles calculator, travel distance tool, hotel proximity, airport miles" name="keywords"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+
+<link href="styles.css" rel="stylesheet"/></head>
+<body>
+<!-- NAV -->
+<nav>
+<div class="logo" onclick="showPage('home')">Route<span>IQ</span> ✈️</div>
+<ul class="nav-links" id="navLinks">
+<li><a href="#" onclick="showPage('home');return false;">Distance Tool</a></li>
+<li><a href="#" onclick="showPage('howfar');return false;">How Far Is…</a></li>
+<li><a href="#" onclick="showPage('privacy');return false;">Privacy</a></li>
+<li><a href="#" onclick="showPage('terms');return false;">Terms</a></li>
+<li><a href="#" onclick="showPage('contact');return false;">Contact</a></li>
+<li><a class="book-btn" href="https://www.dpbolvw.net/click-101469110-15200534" rel="noopener" target="_blank">Book Travel 🏨</a></li>
+</ul>
+<div class="hamburger" onclick="toggleMenu()">
+<span></span><span></span><span></span>
+</div>
+</nav>
+<!-- ===== HOME PAGE ===== -->
+<div class="page active" id="page-home">
+<!-- HERO + TOOL -->
+<section class="hero" id="tool">
+<h1>Is it <span>Walkable?</span><br/>The Ultimate Distance Checker<br/>for Smart Travelers</h1>
+<p>Walk, drive, or fly — instantly calculate real distances and make smarter booking decisions.</p>
+<div class="tool-card">
+<div class="toggle-group" id="modeToggle">
+<button class="active" onclick="setMode('walk', this)">🚶 Walking</button>
+<button onclick="setMode('drive', this)">🚗 Driving</button>
+<button onclick="setMode('flight', this)">✈️ Flight Miles</button>
+</div>
+<div class="input-group">
+<div>
+<label>Starting Point</label>
+<input id="origin" placeholder="e.g. New York, NY or JFK Airport" type="text"/>
+</div>
+<div>
+<label>Destination</label>
+<input id="destination" placeholder="e.g. Times Square or LAX Airport" type="text"/>
+</div>
+</div>
+<button class="calc-btn" onclick="calculate()">📍 Check Distance Now</button>
+<div class="result-box" id="resultBox">
+<div class="result-main">
+<div class="distance-value" id="distanceValue">—</div>
+<div class="distance-label" id="distanceLabel">Enter locations above to see results</div>
+</div>
+<div class="travel-impact" id="travelImpact">
+<p class="tip-text" id="tipText"></p>
+</div>
+<a class="cta-btn" href="https://www.dpbolvw.net/click-101469110-15200534" id="ctaBtn" rel="noopener" target="_blank">
+          🏨 Check Best Rates for This Route →
+        </a>
+</div>
+</div>
+</section>
+<div class="divider"></div>
+<!-- AFFILIATE BANNERS -->
+<div class="affiliate-strip">
+<h3>🌍 Trusted Travel Partners</h3>
+<div class="affiliate-cards">
+<a class="aff-card" href="https://www.dpbolvw.net/click-9329503-17003095" rel="noopener" target="_blank">
+<img alt="Seven Corners Travel Insurance" src="https://media.base44.com/images/public/69fcfc88b77b35b6d7947115/33331299c_travelinsurance.jpeg"/>
+<div class="aff-body">
+<p>Trip happens. Be ready. Protect your investment with top-rated travel insurance before you go.</p>
+<span class="aff-cta">Get Travel Insurance →</span>
+</div>
+</a>
+<a class="aff-card" href="https://www.anrdoezrs.net/click-9329503-17072464" rel="noopener" target="_blank">
+<img alt="Seats Aero – Use Miles &amp; Points" src="https://media.base44.com/images/public/69fcfc88b77b35b6d7947115/239410ae6_seatsaero.jpg"/>
+<div class="aff-body">
+<p>Book better flights with your miles and points. Find award availability across all major airlines.</p>
+<span class="aff-cta">Use Your Points →</span>
+</div>
+</a>
+<a class="aff-card" href="https://www.dpbolvw.net/click-101469110-14354197" rel="noopener" target="_blank">
+<img alt="Lugless – Ship Your Bags" src="https://media.base44.com/images/public/69fcfc88b77b35b6d7947115/1b9cf237d_lugless.jpg"/>
+<div class="aff-body">
+<p>Don't let your baggage be your baggage. Ship your bags ahead and travel hands-free.</p>
+<span class="aff-cta">Ship My Bags →</span>
+</div>
+</a>
+</div>
+</div>
+<div class="divider"></div>
+<!-- HOW IT WORKS -->
+<section class="how-section">
+<div class="section">
+<h2 class="section-title">How It Works</h2>
+<p class="section-subtitle">Three steps to smarter travel decisions</p>
+<div class="steps">
+<div class="step">
+<div class="step-num">1</div>
+<h3>Choose Your Mode</h3>
+<p>Walking, driving, or flight — pick the travel type that fits your trip.</p>
+</div>
+<div class="step">
+<div class="step-num">2</div>
+<h3>Enter Locations</h3>
+<p>Type any city, address, landmark, or airport. We calculate the real distance instantly.</p>
+</div>
+<div class="step">
+<div class="step-num">3</div>
+<h3>Book Smarter</h3>
+<p>Use the distance insight to find the best hotel, car, or flight rate for your route.</p>
+</div>
+</div>
+</div>
+</section>
+<div class="divider"></div>
+<!-- SEO CONTENT COLUMNS -->
+<section id="why">
+<div class="section">
+<h2 class="section-title">Stop Guessing. Start Booking Smarter.</h2>
+<p class="section-subtitle">Distance data changes everything about how you plan and spend on travel.</p>
+<div class="cols">
+<div class="col-card">
+<div class="icon">🏨</div>
+<h2>Stop Overpaying for Taxis: Check Your Hotel's Proximity to the City Center</h2>
+<p>That "great deal" hotel could cost you $30+ per taxi ride if it's miles from where you want to be. Use our walkability checker to know before you book — and find hotels that are truly convenient.</p>
+<a href="https://www.dpbolvw.net/click-101469110-15200534" rel="noopener" target="_blank">Compare hotel locations →</a>
+</div>
+<div class="col-card">
+<div class="icon">🗺️</div>
+<h2>Point-to-Point Distance Checker: Plan Your Perfect Road Trip Stops</h2>
+<p>Planning a road trip? Knowing exact distances between stops helps you identify where to book midway hotels, find fuel-efficient rentals, and avoid surprise overnight drives. Plan smarter, spend less.</p>
+<a href="https://www.dpbolvw.net/click-101469110-15200534" rel="noopener" target="_blank">Find road trip deals →</a>
+</div>
+<div class="col-card">
+<div class="icon">✈️</div>
+<h2>Accurate Flight Mileage: How Many Miles Is Your Next Trip?</h2>
+<p>Know the exact air miles between any two airports worldwide using our Haversine formula calculator. Compare flight distances, maximize your frequent flyer miles, and find the best route for your budget.</p>
+<a href="https://www.dpbolvw.net/click-101469110-15200534" rel="noopener" target="_blank">Find flight deals →</a>
+</div>
+</div>
+</div>
+</section>
+<!-- FOOTER LINKS -->
+<footer>
+<div class="footer-links">
+<a href="#" onclick="showPage('howfar');return false;">How Far Is…</a>
+<a href="#" onclick="showPage('privacy');return false;">Privacy Policy</a>
+<a href="#" onclick="showPage('terms');return false;">Terms of Use</a>
+<a href="#" onclick="showPage('contact');return false;">Contact Us</a>
+<a href="https://www.dpbolvw.net/click-101469110-15200534" rel="noopener" target="_blank">Book Travel</a>
+</div>
+<p>© 2025 RouteIQ Distance Checker  |  Built for Smart Travelers</p>
+<p style="margin-top:8px; font-size:0.78rem;">Disclosure: This site contains affiliate links. We may earn a commission when you book through our links, at no additional cost to you.</p>
+</footer>
+</div><!-- end home -->
+<!-- ===== HOW FAR IS PAGE ===== -->
+<div class="page" id="page-howfar">
+<div class="howfar-hero">
+<h1>🗺️ How Far Is <span>…?</span></h1>
+<p>The internet's most-searched distance questions — answered. Click any route to plug it into the calculator instantly.</p>
+</div>
+<div class="city-search-bar">
+<input id="cityFilter" oninput="filterCities()" placeholder="🔍 Filter city pairs… e.g. 'Miami' or 'Chicago'" type="text"/>
+</div>
+<div class="city-grid-wrap" id="cityGridWrap">
+<!-- Dynamically rendered -->
+</div>
+<div style="text-align:center; padding: 0 24px 50px;">
+<p style="color:var(--gray-text); margin-bottom:16px; font-size:0.95rem;">Want to check a route not on this list?</p>
+<button class="calc-btn" onclick="showPage('home')" style="max-width:320px; margin:0 auto;">📍 Use the Distance Calculator →</button>
+</div>
+<footer>
+<div class="footer-links">
+<a href="#" onclick="showPage('home');return false;">Home</a>
+<a href="#" onclick="showPage('privacy');return false;">Privacy Policy</a>
+<a href="#" onclick="showPage('terms');return false;">Terms of Use</a>
+<a href="#" onclick="showPage('contact');return false;">Contact Us</a>
+</div>
+<p>© 2025 RouteIQ Distance Checker</p>
+<p style="margin-top:8px; font-size:0.78rem;">Disclosure: This site contains affiliate links. We may earn a commission at no cost to you.</p>
+</footer>
+</div><!-- end howfar -->
+<!-- ===== PRIVACY PAGE ===== -->
+<div class="page" id="page-privacy">
+<div class="static-page">
+<h1>🔒 Privacy Policy</h1>
+<p class="last-updated">Last Updated: June 2025</p>
+<p>RouteIQ ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and share information when you use our website.</p>
+<h2>Information We Collect</h2>
+<p>We do not require you to create an account or log in to use RouteIQ. We may collect the following limited information:</p>
+<ul>
+<li><strong>Location inputs:</strong> City and address names you enter into the calculator to compute distances. These are processed in your browser and sent to third-party geocoding APIs (OpenStreetMap Nominatim, OSRM) solely to calculate distances.</li>
+<li><strong>Contact form submissions:</strong> If you use our Contact page, we collect your name, email address, and message.</li>
+<li><strong>Usage data:</strong> Standard web analytics data such as pages visited, browser type, and referring URL via cookies and similar technologies.</li>
+</ul>
+<h2>How We Use Your Information</h2>
+<ul>
+<li>To provide the distance calculation functionality</li>
+<li>To respond to your contact form inquiries</li>
+<li>To understand how visitors use our site and improve our service</li>
+</ul>
+<h2>Affiliate Links &amp; Third Parties</h2>
+<p>Our site contains affiliate links to travel booking services. When you click these links, you may be tracked by those third-party platforms under their own privacy policies. We may receive a commission if you make a purchase, at no additional cost to you. Please review the privacy policies of any third-party sites you visit.</p>
+<h2>Cookies</h2>
+<p>We may use cookies and similar tracking technologies for analytics purposes. You can control cookies through your browser settings. Disabling cookies will not prevent you from using the distance calculator.</p>
+<h2>Data Retention</h2>
+<p>We do not store your location inputs. Contact form submissions are retained only as long as necessary to respond to your inquiry.</p>
+<h2>Your Rights</h2>
+<p>Depending on your location, you may have rights to access, correct, or delete personal data we hold about you. To exercise these rights, contact us using the <a href="#" onclick="showPage('contact');return false;">Contact page</a>.</p>
+<h2>Contact</h2>
+<p>If you have questions about this Privacy Policy, please <a href="#" onclick="showPage('contact');return false;">contact us</a>.</p>
+</div>
+<footer>
+<div class="footer-links">
+<a href="#" onclick="showPage('home');return false;">Home</a>
+<a href="#" onclick="showPage('terms');return false;">Terms of Use</a>
+<a href="#" onclick="showPage('contact');return false;">Contact Us</a>
+</div>
+<p>© 2025 RouteIQ Distance Checker</p>
+</footer>
+</div><!-- end privacy -->
+<!-- ===== TERMS PAGE ===== -->
+<div class="page" id="page-terms">
+<div class="static-page">
+<h1>📄 Terms of Use</h1>
+<p class="last-updated">Last Updated: June 2025</p>
+<p>Welcome to RouteIQ. By accessing or using this website, you agree to be bound by these Terms of Use. If you do not agree, please do not use this site.</p>
+<h2>Use of the Service</h2>
+<p>RouteIQ provides a free distance calculation tool for informational and travel planning purposes. You agree to use this service only for lawful purposes and in a manner that does not infringe the rights of others.</p>
+<h2>Accuracy of Information</h2>
+<p>Distance calculations are approximate and provided for reference only. Driving distances use real-time routing data and may vary based on road conditions. Flight distances use the Haversine (great-circle) formula and represent air distance, not scheduled flight paths. We make no warranty regarding the accuracy, completeness, or fitness for a particular purpose of any distance information provided.</p>
+<h2>Affiliate Disclosure</h2>
+<p>This site participates in affiliate marketing programs. We may earn a commission when you click affiliate links and make a purchase or booking, at no additional cost to you. All affiliate relationships are disclosed on this site. The presence of an affiliate link does not constitute an endorsement of any product or service.</p>
+<h2>Third-Party Services</h2>
+<p>Our calculator uses third-party APIs including OpenStreetMap (Nominatim) and OSRM for geocoding and routing. Use of these services is subject to their respective terms of service. We are not responsible for the availability, accuracy, or content of third-party services.</p>
+<h2>Intellectual Property</h2>
+<p>The design, text, and code of RouteIQ are our property. You may not reproduce, distribute, or create derivative works without prior written permission.</p>
+<h2>Limitation of Liability</h2>
+<p>To the fullest extent permitted by law, RouteIQ and its operators shall not be liable for any direct, indirect, incidental, or consequential damages arising from your use of this site or reliance on distance information provided herein.</p>
+<h2>Changes to Terms</h2>
+<p>We reserve the right to update these Terms at any time. Continued use of the site after changes constitutes your acceptance of the new Terms.</p>
+<h2>Contact</h2>
+<p>Questions about these Terms? <a href="#" onclick="showPage('contact');return false;">Contact us</a>.</p>
+</div>
+<footer>
+<div class="footer-links">
+<a href="#" onclick="showPage('home');return false;">Home</a>
+<a href="#" onclick="showPage('privacy');return false;">Privacy Policy</a>
+<a href="#" onclick="showPage('contact');return false;">Contact Us</a>
+</div>
+<p>© 2025 RouteIQ Distance Checker</p>
+</footer>
+</div><!-- end terms -->
+<!-- ===== CONTACT PAGE ===== -->
+<div class="page" id="page-contact">
+<div class="static-page">
+<h1>✉️ Contact Us</h1>
+<p class="last-updated">We'd love to hear from you — questions, partnerships, or just saying hi.</p>
+<div class="contact-form">
+<div class="form-row">
+<div class="form-group">
+<label>First Name</label>
+<input id="cf-fname" placeholder="Jane" type="text"/>
+</div>
+<div class="form-group">
+<label>Last Name</label>
+<input id="cf-lname" placeholder="Smith" type="text"/>
+</div>
+</div>
+<div class="form-group">
+<label>Email Address</label>
+<input id="cf-email" placeholder="jane@example.com" type="email"/>
+</div>
+<div class="form-group">
+<label>Subject</label>
+<select id="cf-subject">
+<option value="">Select a topic…</option>
+<option>General Question</option>
+<option>Affiliate Partnership</option>
+<option>Bug Report</option>
+<option>Feature Request</option>
+<option>Other</option>
+</select>
+</div>
+<div class="form-group">
+<label>Message</label>
+<textarea id="cf-message" placeholder="Tell us what's on your mind…"></textarea>
+</div>
+<button class="submit-btn" onclick="submitContact()">Send Message 🚀</button>
+<div class="form-success" id="formSuccess">
+        ✅ Message sent! We'll get back to you within 1–2 business days.
+      </div>
+</div>
+<div style="margin-top:36px; background:var(--gray-light); border-radius:14px; padding:24px;">
+<h2 style="font-size:1rem; font-weight:700; color:var(--blue-dark); margin-bottom:12px;">🤝 Affiliate Partners</h2>
+<p style="font-size:0.9rem; color:var(--gray-text); line-height:1.6;">
+        Interested in partnering with RouteIQ? We work with travel brands, booking platforms, and related services. Reach out via the form above with subject "Affiliate Partnership" and we'll be in touch!
+      </p>
+</div>
+</div>
+<footer>
+<div class="footer-links">
+<a href="#" onclick="showPage('home');return false;">Home</a>
+<a href="#" onclick="showPage('privacy');return false;">Privacy Policy</a>
+<a href="#" onclick="showPage('terms');return false;">Terms of Use</a>
+</div>
+<p>© 2025 RouteIQ Distance Checker</p>
+</footer>
+</div><!-- end contact -->
+<!-- STICKY FOOTER -->
+<div class="sticky-footer">
+<p>Planning your stay? Find hotels near your destination:</p>
+<a href="https://www.dpbolvw.net/click-101469110-15200534" rel="noopener" target="_blank">Find Best Hotel Deals Near You →</a>
+</div>
+
+<script src="script.js"></script></body>
+</html>
